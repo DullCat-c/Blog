@@ -7,21 +7,21 @@ baseurl: ""         # for example, '/blog' if your blog hosted on 'host/blog'
 
 SEOTitle: DullCat的PHP博客
 keyword: "dullcat,DullCat,DullCat-c,PHP,PHP博客,PHP开发技巧,PHP代码规范,WEB攻防,PHP代码审计"
-SEODescription : DullCat(一个PHPer)的博客. 主要分享关于PHP语言的开发技巧和防御技巧 , WEB领域中的新技术 , 开发中好用的工具 . 以及记录对互联网行业的思考和分析。
+SEODescription : DullCat(一个全沾开发)的博客. 主要分享关于PHP语言的开发技巧和防御技巧 , WEB领域中的新技术 , 开发中好用的工具 . 以及记录对互联网行业的思考和分析。
 SEOALT: 'DullCat(一个PHPer)的博客'
 hreflang: "zh" #google seo 优化
 
 #Picture settings
 #主页背景
-header-img: https://upload-images.jianshu.io/upload_images/10052831-691929d2fa3ab6a2.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+header-img: /static/local/system/home.jpg
 #网站ico
 favicon: /favicon.ico
 #作者头像
-sidebar-avatar: https://upload-images.jianshu.io/upload_images/10052831-6a9cc227aba8bd09.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+sidebar-avatar: /static/local/system/avatar.jpg
 #标签背景
-tag-bg: https://upload-images.jianshu.io/upload_images/10052831-b3eed900b9556234.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+tag-bg: /static/local/system/tag.jpg
 #404
-not-found: https://upload-images.jianshu.io/upload_images/10052831-c275692330ed2586.gif?imageMogr2/auto-orient/strip
+not-found: /static/local/system/404.gif
 
 # SNS settings
 RSS: true
@@ -87,6 +87,9 @@ baidu_push: true
 #google验证
 google_html: 9GPrZD7C9b9mM2M6eIA5TLG3WkIdJzIjyJlRMr-4iHI
 
+#live2d
+live2d: true
+
 #目录树   #样式不好处理,暂时取消
 toc: false
 
@@ -106,13 +109,16 @@ pay: true
 #打赏引导语
 pay_sentence: '只要我奔跑的速度够快,就无所谓失去'
 #页面付款码
-pay_qrcode: https://upload-images.jianshu.io/upload_images/10052831-0ac8df3cd9d5ddb3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+pay_qrcode: /static/local/qrcode/pay.jpg
 #QQ付款码
-qq_qrcode: https://upload-images.jianshu.io/upload_images/10052831-975ed86c60dfb4f8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+qq_qrcode: /static/local/qrcode/QQ.jpg
 #微信付款码
-wecaht_qrcode: https://upload-images.jianshu.io/upload_images/10052831-70f7e25d665e6b39.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+wecaht_qrcode: /static/local/qrcode/wechat.jpg
 #支付宝付款地址
 alipay_url: HTTPS://QR.ALIPAY.COM/FKX02435ZCDN0CNXMYDDBC?t=1533916539540
+
+
+
 
 
 

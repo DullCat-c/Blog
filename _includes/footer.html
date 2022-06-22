@@ -32,20 +32,20 @@
                                         <i class="fa fa-stack-1x fa-inverse">SO</i>
                                     </span>
                         </a>
-                    </li>
-                    {% endif %}
-                    {% if site.sf_username %}
-                    <li>
-                        <a target="_blank" href="https://segmentfault.com/u/{{ site.sf_username }}">
-                                    <span class="fa-stack fa-lg">
-                                        <i class="fa fa-circle fa-stack-2x"></i>
-                                        <i class="fa fa-stack-1x fa-inverse">sf</i>
-                                    </span>
-                        </a>
-                    </li>
-                    {% endif %}
-                    {% if site.kaiyuan_id %}
-                    <li>
+                            </li>
+                            {% endif %}
+                            {% if site.sf_username %}
+                            <li>
+                                <a target="_blank" href="https://segmentfault.com/u/{{ site.sf_username }}">
+                                            <span class="fa-stack fa-lg">
+                                                <i class="fa fa-circle fa-stack-2x"></i>
+                                                <i class="fa fa-stack-1x fa-inverse">sf</i>
+                                            </span>
+                                </a>
+                            </li>
+                            {% endif %}
+                            {% if site.kaiyuan_id %}
+                            <li>
                         <a target="_blank" href="https://my.oschina.net/u/{{ site.kaiyuan_id }}">
                                     <span class="fa-stack fa-lg">
                                         <i class="fa fa-circle fa-stack-2x"></i>
@@ -231,5 +231,29 @@
         var s = document.getElementsByTagName("script")[0];
         s.parentNode.insertBefore(bp, s);
     })();
+</script>
+{% endif %}
+
+<!-- live2d -->
+{% if site.live2d %}
+<script src="{{ "/js/live2dw/lib/L2Dwidget.min.js " | prepend: site.baseurl }}"></script>
+<script type="text/javascript">
+    var arr = ['wanko','hijiki','tororo'];
+    var index = Math.floor((Math.random()*arr.length));
+    //狗var name = 'wanko';
+    //小黑猫var name = 'hijiki';
+    //小白猫var name = 'tororo';
+    var name = arr[index];
+    L2Dwidget.init({
+        pluginRootPath: "{{ '/js/live2dw/ ' | prepend: site.baseurl }}",
+        pluginJsPath: "lib/",
+        pluginModelPath: "live2d-widget-model-"+name+"/assets/",
+        tagMode: false,
+        debug: false,
+        model: { jsonPath: "/js/live2dw/live2d-widget-model-"+name+"/assets/"+name+".model.json" },
+        display: { position: "right", width: 150, height: 300 },
+        mobile: { show: true },
+        log: false
+    })
 </script>
 {% endif %}

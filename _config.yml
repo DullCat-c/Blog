@@ -19,7 +19,7 @@ favicon: /favicon.ico
 #作者头像
 sidebar-avatar: /static/local/system/avatar.jpg
 #标签背景
-tag-bg: /static/local/system/tag.jpg
+tag-bg: /static/local/system/tag.png
 #404
 not-found: /static/local/system/404.gif
 
@@ -109,11 +109,11 @@ pay: true
 #打赏引导语
 pay_sentence: '只要我奔跑的速度够快,就无所谓失去'
 #页面付款码
-pay_qrcode: /static/local/qrcode/pay.jpg
+pay_qrcode: /static/local/qrcode/pay.png
 #QQ付款码
 qq_qrcode: /static/local/qrcode/QQ.jpg
 #微信付款码
-wecaht_qrcode: /static/local/qrcode/wechat.jpg
+wecaht_qrcode: /static/local/qrcode/wechat.png
 #支付宝付款地址
 alipay_url: HTTPS://QR.ALIPAY.COM/FKX02435ZCDN0CNXMYDDBC?t=1533916539540
 

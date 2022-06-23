@@ -4,7 +4,7 @@ title:      "开发自己的composer包"
 subtitle:   "逼格提升之利器,了解composer如何工作"
 date:       2018-2-6
 author:     "DullCat"
-header-img: "https://upload-images.jianshu.io/upload_images/10052831-74fa0d8425062e3a.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"
+header-img: "/static/local/article/php.jpg"
 tags:
     PHP
 ---

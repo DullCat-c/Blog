@@ -4,7 +4,7 @@ title:      "PHP文件下载函数"
 subtitle:   "可用于多人大文件下载"
 date:       2018-6-7
 author:     "DullCat"
-header-img: "https://upload-images.jianshu.io/upload_images/10052831-74fa0d8425062e3a.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"
+header-img: "/static/local/article/php.jpg"
 tags:
     PHP
 ---

@@ -4,7 +4,7 @@ title:      "PHP的弱类型安全隐患及防范"
 subtitle:   "PHP的弱类型安全隐患,写码尽量使用全等符号"
 date:       2018-8-5
 author:     "DullCat"
-header-img: "https://upload-images.jianshu.io/upload_images/10052831-90599133833f75bf.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"
+header-img: "/static/local/article/php.jpg"
 tags:
     PHP
     Security

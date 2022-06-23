@@ -4,7 +4,7 @@ title:      "花密--将密码藏在花蕊中"
 subtitle:   "目前最好的密码管理方案"
 date:       2018-3-8
 author:     "DullCat"
-header-img: "https://upload-images.jianshu.io/upload_images/10052831-2c7ced673b46ac90.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"
+header-img: "/static/local/article/tools.jpg"
 tags:
     Tools
 ---

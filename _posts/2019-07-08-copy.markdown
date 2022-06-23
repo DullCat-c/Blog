@@ -4,7 +4,7 @@ title:      "JS-复制功能的填坑之路"
 subtitle:   "原生JS的复制功能"
 date:       2019-07-08
 author:     "DullCat"
-header-img: "https://upload-images.jianshu.io/upload_images/10052831-74fa0d8425062e3a.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"
+header-img: "/static/local/article/php.jpg"
 tags:
     JS
 ---

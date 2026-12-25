@@ -8,10 +8,6 @@ layout: default
     {% include meta.html post=page %}
   </header>
   <div class="prose">{{ content }}</div>
-  <div class="post-actions">
-    <a href="https://github.com/{{ site.github_username }}/Blog/issues/{% if page.issue %}{{ page.issue }}{% else %}new?title={{ page.title | url_encode }}{% endif %}">{% include icon.html name="github" %}在 GitHub 讨论</a>
-    {% if site.pay %}<a href="{{ '/pay/' | relative_url }}">打赏作者</a>{% endif %}
-  </div>
   <nav class="pager" aria-label="相邻文章">
     {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>上一篇</small>{{ page.previous.title | escape }}</a>{% endif %}
     {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>下一篇</small>{{ page.next.title | escape }}</a>{% endif %}

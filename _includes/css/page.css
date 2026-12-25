@@ -5,7 +5,7 @@
 .page-heading p { margin-top: 12px; color: var(--text); }
 .page h2 { font-size: 23px; }
 .page small { font-size: 14px; font-weight: 400; color: var(--quiet); margin-left: 12px; }
-.tag-index, .outlinks, .project-links, .post-actions, .pager { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.tag-index, .outlinks, .project-links, .pager { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
 .tag-index { gap: 10px; }
 .tag-index small { margin-left: 4px; }
 .listing { margin: 40px 0; scroll-margin: 28px; }

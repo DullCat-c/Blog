@@ -23,6 +23,7 @@ topics:
   JS: JavaScript
   Tools: 工具
   Security: 安全
+  ai: AI
 
 permalink: pretty
 markdown: kramdown

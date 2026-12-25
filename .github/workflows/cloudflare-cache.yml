@@ -1,0 +1,43 @@
+name: 刷新博客缓存
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    branches: [master]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  purge:
+    if: >-
+      github.repository == 'DullCat-c/Blog' &&
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: 检查 Cloudflare 凭据
+        if: env.CLOUDFLARE_ZONE_ID == '' || env.CLOUDFLARE_API_TOKEN == ''
+        run: |
+          echo '::warning::缺少 CLOUDFLARE_ZONE_ID 或 CLOUDFLARE_API_TOKEN，已跳过缓存刷新。'
+          echo '未刷新缓存。请在仓库的 Actions Secrets 中补全 Cloudflare 凭据后手动运行此工作流。' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 清除 blog.dullcat.top 的 Cloudflare 缓存
+        if: env.CLOUDFLARE_ZONE_ID != '' && env.CLOUDFLARE_API_TOKEN != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --retry 2 --max-time 30 \
+            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            --header 'Content-Type: application/json' \
+            --data '{"hosts":["blog.dullcat.top"]}' \
+            "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
+            | jq -e '.success == true' > /dev/null
+          echo 'Cloudflare 已接受 blog.dullcat.top 的缓存清除请求。'

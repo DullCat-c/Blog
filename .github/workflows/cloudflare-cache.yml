@@ -1,10 +1,7 @@
 name: 刷新博客缓存
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    branches: [master]
-    types: [completed]
+  deployment_status:
   workflow_dispatch:
 
 permissions: {}
@@ -13,10 +10,10 @@ jobs:
   purge:
     if: >-
       github.repository == 'DullCat-c/Blog' &&
-      github.ref == 'refs/heads/master' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.workflow_run.conclusion == 'success' &&
-        github.event.workflow_run.head_repository.full_name == github.repository))
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+       (github.event.deployment.environment == 'github-pages' &&
+        github.event.deployment.ref == 'master' &&
+        github.event.deployment_status.state == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:

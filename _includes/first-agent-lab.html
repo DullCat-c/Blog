@@ -1,0 +1,105 @@
+<div class="book-lab" id="book-lab" hidden>
+  <div class="lab-head">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+      <path d="M5 9q2-.7 4 .3M5 13q2-.7 4 .3M15 9.3q2-1 4-.3M15 13.3q2-1 4-.3"/>
+    </svg>
+    <strong>借书练习</strong>
+    <button type="button" data-reset>重来</button>
+  </div>
+  <div class="lab-log" role="status" aria-atomic="true">
+    <ol aria-label="查询记录"></ol>
+    <div class="lab-hint"></div>
+  </div>
+  <div class="lab-actions">
+    <button type="button" data-book="小王子">查《小王子》</button>
+    <button type="button" data-book="西游记">查《西游记》</button>
+    <button type="button" data-stop>结束</button>
+  </div>
+  <label><input type="checkbox"> 换个情况，《小王子》刚刚还回来了</label>
+</div>
+<style>
+  .book-lab {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin: 1.4em 0;
+    padding: clamp(14px, 3vw, 24px);
+    background: var(--shade);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .book-lab .lab-head { display: flex; align-items: center; gap: 10px; }
+  .book-lab svg, .book-lab [data-reset], .book-lab li::marker { color: var(--accent); }
+  .book-lab [data-reset] { margin-left: auto; padding: 4px 8px; font-size: .9em; }
+  .book-lab .lab-log { margin: 14px 0; padding: 14px; border-radius: 8px; background: var(--paper); }
+  .book-lab ol { padding-left: 1.5em; }
+  .book-lab ol:not(:empty) { margin-bottom: 8px; }
+  .book-lab .lab-hint { color: var(--text); }
+  .book-lab .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .book-lab .lab-actions button {
+    padding: 8px 10px;
+    flex: 1 0 auto;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .book-lab .lab-actions button:hover { border-color: var(--accent); }
+  .book-lab .lab-actions [data-stop] { background: var(--tint); color: var(--accent); }
+  .book-lab label { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 16px; cursor: pointer; }
+  .book-lab input { accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+  @media (max-width: 480px) {
+    .book-lab .lab-actions button { font-size: 14px; padding: 9px 4px; }
+  }
+</style>
+<script>
+(() => {
+  const lab = document.getElementById('book-lab');
+  const returned = lab.querySelector('input');
+  const log = lab.querySelector('ol');
+  const hint = lab.querySelector('.lab-hint');
+  const checked = new Set();
+  const reset = () => {
+    checked.clear();
+    log.replaceChildren();
+    hint.textContent = '记录还是空的。你想先查哪本书？';
+  };
+
+  for (const button of lab.querySelectorAll('[data-book]')) {
+    button.addEventListener('click', () => {
+      const title = button.dataset.book;
+      if (checked.has(title)) {
+        hint.textContent = '这本已经查过了。看一眼记录，再决定下一步。';
+        return;
+      }
+      const available = title === '西游记' || returned.checked;
+      const row = document.createElement('li');
+      row.textContent = '《' + title + '》' + (available ? '可借' : '已借出');
+      log.append(row);
+      checked.add(title);
+      if (!checked.has('小王子')) {
+        hint.textContent = '这本可以借，但读者更想看哪一本？还需要查一下它。';
+      } else if (!returned.checked && !checked.has('西游记')) {
+        hint.textContent = '首选借不到。读者还给了你一个备选，接下来呢？';
+      } else {
+        hint.textContent = '已经有足够的信息了。现在可以结束查询。';
+      }
+    });
+  }
+
+  lab.querySelector('[data-stop]').addEventListener('click', () => {
+    if (!checked.has('小王子')) {
+      hint.textContent = '还不能确定首选能不能借。先查《小王子》试试。';
+    } else if (!returned.checked && !checked.has('西游记')) {
+      hint.textContent = '别急着结束。首选已借出，备选还没查。';
+    } else {
+      hint.textContent = returned.checked
+        ? '可以借《小王子》。首选有了，只查一次就够了。'
+        : '《小王子》已借出，可以借《西游记》。这次查了两本书。';
+    }
+  });
+  lab.querySelector('[data-reset]').addEventListener('click', reset);
+  returned.addEventListener('change', reset);
+  reset();
+  lab.hidden = false;
+})();
+</script>

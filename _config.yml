@@ -1,128 +1,51 @@
-# Site settings
 title: DullCat's Blog
 email: cat_cxy@qq.com
-description: "Pragmatism And Open Source Spirit."
 url: "https://blog.dullcat.top"              # your host, for absolute URL
 baseurl: ""         # for example, '/blog' if your blog hosted on 'host/blog'
-
-SEOTitle: DullCat的PHP博客
-keyword: "dullcat,DullCat,DullCat-c,PHP,PHP博客,PHP开发技巧,PHP代码规范,WEB攻防,PHP代码审计"
-SEODescription : DullCat(一个全沾开发)的博客. 主要分享关于PHP语言的开发技巧和防御技巧 , WEB领域中的新技术 , 开发中好用的工具 . 以及记录对互联网行业的思考和分析。
-SEOALT: 'DullCat(一个PHPer)的博客'
-hreflang: "zh" #google seo 优化
-
-#Picture settings
-#主页背景
-header-img: /static/local/system/home.jpg
-#网站ico
-favicon: /favicon.ico
-#作者头像
-sidebar-avatar: /static/local/system/avatar.jpg
-#标签背景
-tag-bg: /static/local/system/tag.png
-#404
-not-found: /static/local/system/404.gif
-
-# SNS settings
-RSS: true
 github_username:    DullCat-c
 SO_id:  8680913
-#sf好像做了防反链
-#sf_username:  dullcat
-#kaiyuan_id:  3731009
 zhihu_username:     DullCat.top
-#twitter_username:  huxpro
-#facebook_username:  huxpro
+baidu_html: 9q7svJ4q9r
+google_html: 9GPrZD7C9b9mM2M6eIA5TLG3WkIdJzIjyJlRMr-4iHI
+pay: true
+pay_qrcode: /static/local/qrcode/pay.png
+qq_qrcode: /static/local/qrcode/QQ.png
+wechat_qrcode: /static/local/qrcode/wechat.png
+alipay_url: HTTPS://QR.ALIPAY.COM/FKX02435ZCDN0CNXMYDDBC?t=1533916539540
+description: "DullCat 的个人博客，记录 Web 开发、实用工具和开源项目。"
+navigation:
+  - {label: 首页, path: /}
+  - {label: 归档, path: /archive/}
+  - {label: 标签, path: /tags/}
+  - {label: 下载, path: /downloads/}
+  - {label: 关于, path: /about/}
 
+# 保留原来的标签锚点和文章地址。
+topics:
+  PHP: PHP
+  JS: JavaScript
+  Tools: 工具
+  Security: 安全
 
-
-# Build settings
-# from 2016, 'pygments' is unsupported on GitHub Pages. Use 'rouge' for highlighting instead.
-highlighter: rouge
 permalink: pretty
-paginate: 10
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md"]
-anchorjs: true                          # if you want to customize anchor. check out line:181 of `post.html`
-
-
-
-# Gems
-# from PR#40, to support local preview for Jekyll 3.0
-gems: [jekyll-paginate]
-
-
-
-# Markdown settings
-# replace redcarpet to kramdown,
-# although redcarpet can auto highlight code, the lack of header-id make the catalog impossible, so I switch to kramdown
-# document: http://jekyllrb.com/docs/configuration/#kramdown
 markdown: kramdown
 kramdown:
-  input: GFM                            # use Github Flavored Markdown !important
+  input: GFM
+highlighter: rouge
+exclude:
+  - less
+  - node_modules
+  - Gruntfile.js
+  - package.json
+  - README.md
+  - js/live2dw
+  - static/api
+  - fonts
+  - search/css
+  - search/js
+  - search/img
+  - search/cb-footer-add.html
 
-
-
-# Disqus settings
-#disqus_username: DullCat
-
-# Gitment settings
-gitment: true
-gitment_client_id: 8170219d61a263cd7ae7
-gitment_client_secret: 10c610b7108b8b71112a50d9b1ffadd8d8471fae
-
-
-# Analytics settings
-# Baidu Analytics
-ba_track_id: 9595473b9357c0f7e60f7fd8f7561e86
-# Google Analytics
-ga_track_id: 'UA-120580841-1'            # Format: UA-xxxxxx-xx
-ga_domain: blog.dullcat.top
-
-#百度验证
-baidu_html: 9q7svJ4q9r
-#百度分享
-baidu_share: true
-#百度提交
-baidu_push: true
-#google验证
-google_html: 9GPrZD7C9b9mM2M6eIA5TLG3WkIdJzIjyJlRMr-4iHI
-
-#live2d
-live2d: true
-
-#目录树   #样式不好处理,暂时取消
-toc: false
-
-# Sidebar settings
-sidebar: true                           # whether or not using Sidebar.
-sidebar-about-description: "Countless pieces of code converge into so-called 'choices', and countless choices end up weaving 'destiny.'"
-
-
-
-# Featured Tags
-featured-tags: true                     # whether or not using Feature-Tags
-featured-condition-size: 1              # A tag will be featured if the size of it is more than this condition value
-
-
-#是否开起文章打赏功能
-pay: true
-#打赏引导语
-pay_sentence: '只要我奔跑的速度够快,就无所谓失去'
-#页面付款码
-pay_qrcode: /static/local/qrcode/pay.png
-#QQ付款码
-qq_qrcode: /static/local/qrcode/QQ.jpg
-#微信付款码
-wecaht_qrcode: /static/local/qrcode/wechat.png
-#支付宝付款地址
-alipay_url: HTTPS://QR.ALIPAY.COM/FKX02435ZCDN0CNXMYDDBC?t=1533916539540
-
-
-
-
-
-
-# Friends
 friends: [
     {
         title: "Hux Blog",

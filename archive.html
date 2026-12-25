@@ -1,0 +1,12 @@
+---
+layout: page
+title: 文章归档
+description: 按时间浏览 DullCat 的全部文章。
+---
+{% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+{% for year in years %}
+  <section class="listing">
+    <h2>{{ year.name }}<small>{{ year.size }} 篇</small></h2>
+    {% include post-list.html posts=year.items %}
+  </section>
+{% endfor %}

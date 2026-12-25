@@ -1,10 +1,11 @@
 ---
 layout:     post
-title:      "开发自己的composer包"
-subtitle:   "逼格提升之利器,了解composer如何工作"
+title:      "开发自己的 Composer 包"
+subtitle:   "从整理代码到发布到 Packagist，记录第一次开发和测试 Composer 包的过程。"
 date:       2018-2-6
 author:     "DullCat"
-header-img: "/static/local/article/php.jpg"
+art:        composer
+issue:      6
 tags:
     PHP
 ---

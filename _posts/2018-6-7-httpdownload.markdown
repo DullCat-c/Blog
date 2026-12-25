@@ -1,10 +1,10 @@
 ---
 layout:     post
-title:      "PHP文件下载函数"
-subtitle:   "可用于多人大文件下载"
+title:      "PHP 文件下载函数"
+subtitle:   "用 readfile、fopen 和 cURL 实现文件下载，看看大文件如何分段读取和输出。"
 date:       2018-6-7
 author:     "DullCat"
-header-img: "/static/local/article/php.jpg"
+art:        httpdownload
 tags:
     PHP
 ---

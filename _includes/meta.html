@@ -1,0 +1,11 @@
+<div class="meta">
+  <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{% include icon.html name="date" %}{{ include.post.date | date: '%Y-%m-%d' }}</time>
+  {% if include.post.tags.size > 0 %}
+    <span class="tags">
+      {% include icon.html name="tag" %}
+      {% for tag in include.post.tags %}
+        <a href="{{ '/tags/' | relative_url }}#{{ tag | url_encode }}">{{ site.topics[tag] | default: tag | escape }}</a>
+      {% endfor %}
+    </span>
+  {% endif %}
+</div>

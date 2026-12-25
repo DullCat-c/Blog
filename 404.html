@@ -1,24 +1,10 @@
 ---
-layout: default
-description: "404"
+layout: page
+title: "404 · 页面走丢了"
+lead: 链接可能已失效，试试从文章归档里找找。
 permalink: /404.html
 ---
-
-
-<!-- Page Header -->
-<header class="intro-header" style="background-image: url({{ site.baseurl }}{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.not-found }}{% endif %})">
-	<div class="container">
-		<div class="row">
-			<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-				<div class="site-heading" id="tag-heading">
-					<h1></h1>
-					<span class="subheading">{{ page.description }}</span>
-				</div>
-			</div>
-		</div>
-	</div>
-</header>
-
-<script>
-	document.body.classList.add('page-fullscreen');
-</script>
+<div class="outlinks">
+  <a href="{{ '/' | relative_url }}">返回首页</a>
+  <a href="{{ '/archive/' | relative_url }}">查看归档</a>
+</div>

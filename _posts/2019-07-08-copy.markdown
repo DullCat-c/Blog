@@ -1,10 +1,10 @@
 ---
 layout:     post
-title:      "JS-复制功能的填坑之路"
-subtitle:   "原生JS的复制功能"
+title:      "JS 复制功能的填坑之路"
+subtitle:   "从选中文本到写入剪贴板，记录一次原生 JavaScript 复制功能的兼容性排查。"
 date:       2019-07-08
 author:     "DullCat"
-header-img: "/static/local/article/php.jpg"
+art:        copy
 tags:
     JS
 ---

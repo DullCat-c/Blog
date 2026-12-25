@@ -1,10 +1,11 @@
 ---
 layout:     post
-title:      "PHP-调试篇"
-subtitle:   "原生PHP的调试函数,xdebug简介"
+title:      "PHP 调试篇"
+subtitle:   "从打印变量、追踪调用栈到使用 Xdebug，整理日常写 PHP 时的调试方法。"
 date:       2018-1-24
 author:     "DullCat"
-header-img: "/static/local/article/php.jpg"
+art:        debug
+issue:      2
 tags:
     PHP
 ---

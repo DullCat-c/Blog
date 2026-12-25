@@ -1,43 +1,17 @@
 ---
-layout: default
-description: "Pay"
+layout: page
+title: 打赏作者
+lead: 谢谢你的支持。请使用微信、支付宝或 QQ 扫码。
 ---
-    <style type="text/css">
-        body {font-family: -apple-system, SF UI Text, Arial, Microsoft YaHei, Hiragino Sans GB, WenQuanYi Micro Hei, sans-serif;color: #333;}
-        img {max-width: 100%;}
-        h3 {padding: 10px;}
-        .container {text-align: center;}
-        .content {color: #fff;}
-    </style>
-<body style="background-color: #ff7055;">
-<div class="container">
-    <div>
-        <img src="/static/local/qrcode/coin.jpg" alt="{{ site.SEOALT }}" style="height: 48px;width: 48px;margin-top: 100px">
-        <h1>打赏本猫</h1>
-    </div>
-
-    <div class="content" id="content">
-        <img src="{{ site.pay_qrcode }}" alt="{{ site.SEOALT }}">
-        <h3>支持支付宝、微信、QQ客户端扫码付款哦~</h3>
-    </div>
+<div class="support">
+  <img id="pay-code" src="{{ site.pay_qrcode | relative_url }}" alt="打赏二维码">
+  <script>
+    const code = document.querySelector('#pay-code');
+    if (/MicroMessenger/i.test(navigator.userAgent)) {
+      code.src = {{ site.wechat_qrcode | relative_url | jsonify }};
+    } else if (/QQ\//i.test(navigator.userAgent)) {
+      code.src = {{ site.qq_qrcode | relative_url | jsonify }};
+    }
+  </script>
+  <a href="{{ site.alipay_url }}">使用支付宝打赏 {% include icon.html name="external" %}</a>
 </div>
-</body>
-
-<script type="text/javascript">
-    $(function(){
-        var UA = window.navigator.userAgent;
-        var type;
-        if (UA.indexOf('QQ/') !== -1) { //QQ,不支持跳转
-            type = "{{site.qq_qrcode}}";
-        }else if(UA.indexOf('MicroMessenger') !== -1){ //微信,不支持跳转
-            type = "{{site.wecaht_qrcode}}";
-        }else if(UA.indexOf('AlipayClient') !== -1){ //支付宝
-            location.href = "{{site.alipay_url}}";
-        }else{
-            return false;
-        }
-        var html;
-        html = '<img src='+type+' alt="{{site.SEOALT}}"><h3>扫描或长按识别二维码即可哦~</h3>';
-        $('#content').empty().append(html);
-    })
-</script>

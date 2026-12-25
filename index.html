@@ -1,42 +1,36 @@
 ---
-layout: page
-description: "Pragmatism And Open Source Spirit."
+layout: default
 ---
+<section class="intro" aria-labelledby="blog-title">
+  <div>
+    <h1 id="blog-title">DullCat’s <span>Blog<svg aria-hidden="true" viewBox="0 0 155 19" fill="none"><path d="M3 13Q64 -2 151 8Q70 5 29 16" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span></h1>
+    <p>写代码，折腾工具，记录一路踩过的坑。</p>
+    {% include social.html %}
+  </div>
+  <img class="hero-cat" src="{{ '/static/art/dullcat.webp' | relative_url }}" width="840" height="420" alt="戴着橙色耳机写代码的黑猫" fetchpriority="high">
+</section>
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {{ post.content | strip_html | truncate:200 }}
+<section aria-labelledby="latest">
+  <header class="feed-header">
+    <h2 id="latest">{% include icon.html name="paw" %}最新文章</h2>
+    <div class="filters" role="group" aria-label="按标签筛选文章" hidden>
+      <button data-filter="" aria-pressed="true">全部</button>
+      {% for topic in site.topics %}
+        {% assign tag = topic[0] %}
+        {% if site.tags[tag] %}<button data-filter="{{ tag }}" aria-pressed="false">{{ topic[1] }}</button>{% endif %}
+      {% endfor %}
+    </div>
+  </header>
+  <div class="feed" style="--covers: url('{{ '/static/art/articles.webp' | relative_url }}')">
+    {% for post in site.posts %}
+      <article class="entry" data-tags="{{ post.tags | join: ' ' | escape }}">
+        <div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p>{{ post.subtitle | default: post.excerpt | strip_html | truncate: 90 | escape }}</p>
+          {% include meta.html post=post %}
         </div>
-    </a>
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
-</div>
-<hr>
-{% endfor %}
-
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+        {% if post.art %}<div class="art art-{{ post.art }}" aria-hidden="true"></div>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

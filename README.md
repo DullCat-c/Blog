@@ -15,5 +15,15 @@
 ```
 
 
-- This is a Github Pages repo
-- Theme by Hux
+这个博客使用 Jekyll 和 GitHub Pages 发布，旧版主题来自 [Hux](https://github.com/Huxpro/huxpro.github.io)。
+
+## 本地预览
+
+在装有 Jekyll 3.10 和 kramdown-parser-gfm 的环境中运行 `jekyll serve`，打开 <http://127.0.0.1:4000/>。
+修改 `_config.yml` 后需要重启服务。页面样式使用 `css/site.css` 和 `css/post.css`，无需运行旧版 Grunt 任务。
+
+## 维护内容
+
+- 文章保存在 `_posts/`。首页使用 `subtitle` 作为摘要，缺省时取正文开头。已有文章的 `art` 指定插图，`issue` 指向原有 GitHub 讨论帖，新文章可以省略这两项。
+- `_config.yml` 中的 `topics` 定义首页筛选项及其显示名称。站内搜索索引、归档、标签和站点地图由 Jekyll 生成。
+- 下载页位于 `/downloads/`。更新 `_data/downloads.yml` 时，将版本号、文件名、平台和安装提示与同一次正式发布核对。每个版本须有 `SHA256SUMS.txt`，否则需同步调整校验链接。页面上的“最新发布”始终指向 GitHub Releases 的最新正式版。

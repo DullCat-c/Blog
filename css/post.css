@@ -1,0 +1,44 @@
+.post { max-width: 760px; }
+.post .meta { margin-top: 20px; }
+.post .page-heading { border-bottom: 1px solid var(--line); padding-bottom: 30px; }
+.prose { overflow-wrap: anywhere; font-size: 17px; line-height: 1.95; }
+.prose :is(h2,h3,h4,h5,h6) { font-size: 1.22em; line-height: 1.55; margin: 1.65em 0 .6em; scroll-margin: 1.5em; }
+.prose p, .prose pre, .prose table { margin: 1.25em 0; }
+.prose blockquote p { margin: 0; }
+.prose a, .post-actions a { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 5px; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 20px auto; border-radius: 8px; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li::marker { color: var(--orange); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.prose table { display: block; overflow: auto; border-collapse: collapse; font-size: .94em; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 6px 14px; min-width: 6em; text-align: left; }
+.prose th { background: var(--shade); }
+.prose pre {
+  width: 100%;
+  max-width: 100%;
+  padding: 20px 22px;
+  background: #252629;
+  border-radius: 12px;
+  color: #f3efe6;
+  overflow: auto;
+  tab-size: 4;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.prose code { font-family: "SFMono-Regular", Consolas, monospace; }
+.prose :not(pre) > code { font-size: .91em; padding: .1em .32em; background: var(--shade); border-radius: 4px; }
+.highlight :is(.c,.c1,.cm,.cp) { color: #a5adaf; }
+.highlight :is(.k,.kd,.kt,.o) { color: #ffab7a; }
+.highlight :is(.s,.s1,.s2,.mi) { color: #cadfa2; }
+.highlight :is(.na,.nf,.nv) { color: #9adbf3; }
+.post-actions { margin: 48px 0 32px; }
+.post-actions .icon { margin-right: 8px; }
+.pager { border-top: 1px solid var(--line); padding-top: 24px; align-items: start; }
+.pager a { flex: 1; }
+.pager small { display: block; margin: 0 0 4px; }
+.pager .next { text-align: right; }
+@media (max-width: 600px) {
+  .prose { font-size: 16px; }
+  .prose pre { font-size: 13px; padding: 14px; border-radius: 8px; }
+  .pager { font-size: 14px; }
+}

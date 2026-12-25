@@ -1,25 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<meta name="referrer" content="same-origin">
-<meta name="referrer" content="no-referrer" />
-
 {% include head.html %}
-
-<!-- hack iOS CSS :active style -->
-<body ontouchstart="">
-
-    {% include nav.html %}
-
-    {{ content }}
-
-    {% include footer.html %}
-
-
-<!-- Image to hack wechat -->
-<!--<img src="/img/icon_wechat.png" width="0" height="0" />-->
-<!-- Migrate from head to bottom, no longer block render and still work -->
-
+<body id="top">
+  <a href="#main" class="skip">跳到正文</a>
+  {% include nav.html %}
+  <main id="main" class="wrap">{{ content }}</main>
+  {% include footer.html %}
 </body>
-
 </html>
-

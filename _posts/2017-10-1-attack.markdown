@@ -1,10 +1,11 @@
 ---
 layout:     post
-title:      "初涉web安全"
-subtitle:   "对web常用的攻击手段的简介,PHP常用防护方法"
+title:      "初涉 Web 安全"
+subtitle:   "写 PHP 时需要注意的 Web 安全问题，以及开发中常用的防护方法。"
 date:       2017-10-1
 author:     "DullCat"
-header-img: "/static/local/article/Security.jpg"
+art:        attack
+issue:      3
 tags:
     PHP
     Security

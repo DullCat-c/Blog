@@ -1,10 +1,11 @@
 ---
 layout:     post
-title:      "花密--将密码藏在花蕊中"
-subtitle:   "目前最好的密码管理方案"
+title:      "花密：将密码藏在花蕊中"
+subtitle:   "试用开源工具花密，看看怎样用一个记忆密码为不同网站生成各自的密码。"
 date:       2018-3-8
 author:     "DullCat"
-header-img: "/static/local/article/tools.jpg"
+art:        FlowerPassword
+issue:      7
 tags:
     Tools
 ---

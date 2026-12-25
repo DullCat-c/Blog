@@ -1,10 +1,10 @@
 ---
 layout:     post
-title:      "PHP的弱类型安全隐患及防范"
-subtitle:   "PHP的弱类型安全隐患,写码尽量使用全等符号"
+title:      "PHP 的弱类型安全隐患及防范"
+subtitle:   "字符串和数字比较时，PHP 会做哪些隐式转换？从几个例子看懂 == 和 === 的区别。"
 date:       2018-8-5
 author:     "DullCat"
-header-img: "/static/local/article/php.jpg"
+art:        weektype
 tags:
     PHP
     Security

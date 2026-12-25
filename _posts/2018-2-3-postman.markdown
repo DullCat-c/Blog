@@ -1,10 +1,11 @@
 ---
 layout:     post
-title:      "Postman使用手册"
-subtitle:   "实用的Postman使用方法"
+title:      "Postman 使用手册"
+subtitle:   "用集合整理接口，用环境变量复用参数，再把请求转换成代码。"
 date:       2018-2-3
 author:     "DullCat"
-header-img: "/static/local/article/tools.jpg"
+art:        postman
+issue:      5
 tags:
     Tools
 ---

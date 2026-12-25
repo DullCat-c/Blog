@@ -1,108 +1,30 @@
 ---
 layout: page
-title: "About"
-description: "Hey, this just is DullCat."
-header-img: "/static/local/system/about.jpg"
+title: 关于我
+description: 我是 DullCat，一名喜欢写代码和做工具的全沾工程师。
 ---
-
-<!-- Language Selector -->
-<select onchange= "onLanChange(this.options[this.options.selectedIndex].value)">
-    <option value="0" selected> 中文 Chinese </option>
-    <option value="1"> 英语 English </option>
-</select>
-
-<!-- Chinese Version -->
-<div class="zh post-container">
-    <blockquote>
-        无数的代码汇聚成所谓的“选择”，无数的选择最终编织出“命运”。
-    </blockquote>
-    <p>
-        我,全沾工程师,博客是为了记录学习之路,督促自己的进步,同时分享给后来者
-    </p>
-    <p>
-        秉承实用主义,我将尽可能发表诸君能直接使用或能快速产生效果的文章<br>
-        秉承开源精神,本站文章诸君可以随意取用,如果能加上我的名字,我将万分感激
-    </p>
-    <!--<p style="text-align:right;">-->
-        <!--—— <a href="http://www.zhihu.com/question/19687065">李书航 － 什么是「共产中文腔调」？ </a>-->
-    <!--</p>-->
-
-</div>
-
-<!-- English Version -->
-<div class="en post-container">
-    <blockquote>
-        Countless pieces of code converge into so-called 'choices', and countless choices end up weaving 'destiny.'
-    </blockquote>
-
-    <p>
-        I, a professional engineer, blog to record my learning, monitor my progress, and share with others
-    </p>
-    <p>
-        Adhering to pragmatism , I will try to publish articles that can be used directly or quickly.<br>
-        In keeping with the spirit of open source , you can take advantage of this article , I would be grateful if you could add my name.
-    </p>
-
-    <!--<p style="text-align:right;">-->
-    <!--&#45;&#45; Steve Jobs-->
-    <!--</p>-->
-
-</div>
-
-<!-- Handle Language Change -->
-<script type="text/javascript">
-    var $zh = document.querySelector(".zh");
-    var $en = document.querySelector(".en");
-    function onLanChange(index){
-        if(index == 0){
-            $zh.style.display = "block";
-            $en.style.display = "none";
-        }else{
-            $en.style.display = "block";
-            $zh.style.display = "none";
-        }
-    }
-    onLanChange(0);
-</script>
-
-{% if site.gitment %}
-<div id="gitmentContainer"></div>
-<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">
-<script src="https://imsun.github.io/gitment/dist/gitment.browser.js"></script>
-<script>
-    var gitment = new Gitment({
-        owner: 'DullCat-c',
-        repo: 'Blog',
-        oauth: {
-            client_id: '{{ site.gitment_client_id }}',
-            client_secret: '{{ site.gitment_client_secret }}'
-        }
-    });
-    gitment.render('gitmentContainer');
-</script>
-{% endif %}
-
-{% if site.disqus_username %}
-<!-- disqus 评论框 start -->
-<div class="comment">
-    <div id="disqus_thread" class="disqus-thread">
-
+<section class="about">
+  <p>你好，我是 DullCat，一名「全沾」工程师。</p>
+  <p>我写博客是为了记录自己的学习过程，也希望后来遇到同样问题的人能少走几步弯路。</p>
+  <p>我喜欢实用的东西，也喜欢开源。这里的文章可以自由取用，如果你愿意署上我的名字，我会很感激。</p>
+  <blockquote>无数的代码汇聚成所谓的“选择”，无数的选择最终编织出“命运”。</blockquote>
+  <details>
+    <summary lang="en">English</summary>
+    <div lang="en">
+      <p>I’m DullCat, a full-stack developer. I write to keep track of what I learn and to help others who run into the same problems.</p>
+      <p>I value practical advice and open source. Feel free to reuse my articles. I’d appreciate a credit if you do.</p>
+      <blockquote>Countless pieces of code converge into so-called “choices”, and countless choices end up weaving “destiny.”</blockquote>
     </div>
-</div>
-<!-- disqus 评论框 end -->
-
-<!-- disqus 公共JS代码 start (一个网页只需插入一次) -->
-<script type="text/javascript">
-    /* * * CONFIGURATION VARIABLES * * */
-    var disqus_shortname = "{{site.disqus_username}}";
-    var disqus_identifier = "{{site.disqus_username}}/{{page.url}}";
-    var disqus_url = "{{site.url}}{{page.url}}";
-
-    (function() {
-        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-        dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-    })();
-</script>
-<!-- disqus 公共JS代码 end -->
-{% endif %}
+  </details>
+  {% include social.html %}
+  <div class="outlinks">
+    <a href="https://stackoverflow.com/users/{{ site.SO_id }}">Stack Overflow</a>
+    <a href="https://www.zhihu.com/people/{{ site.zhihu_username }}">知乎</a>
+    <a href="https://github.com/{{ site.github_username }}/Blog/issues/4">GitHub 留言</a>
+    {% if site.pay %}<a href="{{ '/pay/' | relative_url }}">打赏作者</a>{% endif %}
+  </div>
+  <h2>友情链接</h2>
+  <div class="outlinks">
+    {% for friend in site.friends %}<a href="{{ friend.href }}">{{ friend.title | escape }}</a>{% endfor %}
+  </div>
+</section>

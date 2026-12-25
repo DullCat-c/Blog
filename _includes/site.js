@@ -26,7 +26,6 @@
         }
       });
     }
-    filters.hidden = false;
   }
 
   const dialog = document.querySelector('#search');
@@ -34,16 +33,15 @@
   const status = dialog.querySelector('[role="status"]');
   const results = dialog.querySelector('.search-results');
   let posts;
+  let loading = false;
 
   function renderResults() {
     if (!posts) return;
-    const words = field.value.trim().toLowerCase().split(/\s+/);
-    const matches = posts.filter(post => {
-      const text = [post.title, post.date, ...post.tags].join(' ').toLowerCase();
-      return words.every(word => text.includes(word));
-    });
+    const query = field.value.trim().toLowerCase();
+    const words = query.split(/\s+/);
+    const matches = query ? posts.filter(post => words.every(word => post.text.includes(word))) : posts;
     status.textContent = matches.length
-      ? (field.value.trim() ? '找到 ' + matches.length + ' 篇文章' : '全部文章')
+      ? (query ? '找到 ' + matches.length + ' 篇文章' : '全部文章')
       : '没有找到相关文章，试试其他关键词。';
     results.replaceChildren();
     for (const post of matches) {
@@ -61,17 +59,24 @@
     field.value = '';
     dialog.showModal();
     field.focus();
+    // A pending request also serves a dialog reopened before it finishes.
+    if (loading) return;
     if (!posts) {
+      loading = true;
       status.textContent = '正在加载文章索引…';
       try {
         const response = await fetch(dialog.dataset.index);
         if (!response.ok) throw new Error(response.status);
         const index = await response.json();
         if (!Array.isArray(index.data)) throw new Error('Invalid index');
-        posts = index.data;
+        posts = index.data.map(({ title, url, date, tags }) => ({
+          title, url, date, text: [title, date, ...tags].join(' ').toLowerCase()
+        }));
       } catch {
         status.textContent = '文章索引暂时无法加载，请关闭后重试。';
         return;
+      } finally {
+        loading = false;
       }
     }
     renderResults();
@@ -102,5 +107,4 @@
       openSearch();
     }
   });
-  document.querySelector('.utilities').hidden = false;
 })();

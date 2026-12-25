@@ -14,12 +14,15 @@
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  {% if page.url == '/' %}
-    {% comment %}首页直接输出样式，省去首次渲染前的一次网络往返。{% endcomment %}
-    <style>{% include_relative css/site.css %}</style>
-  {% else %}
-    <link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}">
-  {% endif %}
-  {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/css/post.css' | relative_url }}">{% endif %}
-  <script defer src="{{ '/js/site.js' | relative_url }}"></script>
+  <style>
+    {% include css/site.css %}
+    {% if page.url == '/' %}
+      {% include css/home.css %}
+    {% else %}
+      {% include css/page.css %}
+      {% if page.layout == 'post' %}{% include css/post.css %}{% endif %}
+      {% if page.url == '/downloads/' %}{% include css/downloads.css %}{% endif %}
+    {% endif %}
+  </style>
+  <noscript><style>.utilities, .filters { display: none; }</style></noscript>
 </head>

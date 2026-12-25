@@ -14,7 +14,7 @@ tags:
 特写此博客,以告后者.
 
 - ###### 创建一个仓库
-![create_repo](https://upload-images.jianshu.io/upload_images/10052831-1e0cf60a7515ab35.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![create_repo](https://upload-images.jianshu.io/upload_images/10052831-1e0cf60a7515ab35.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240){: width="1117" height="693" loading="eager" decoding="async"}
 
 - ###### 有一个能分享的代码,并且规范他
 你可以按照自己的命名,但是为了便于讲解,我先贴出较为常见的结构:
@@ -85,10 +85,10 @@ tags:
 
 2.复制你的存储库URL
 
-![vcs_repo](https://upload-images.jianshu.io/upload_images/10052831-247582aa30526e6d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![vcs_repo](https://upload-images.jianshu.io/upload_images/10052831-247582aa30526e6d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240){: width="1296" height="462" loading="lazy" decoding="async"}
 
 3.submit你的代码
-![submit](https://upload-images.jianshu.io/upload_images/10052831-0ca5258715e14f4d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![submit](https://upload-images.jianshu.io/upload_images/10052831-0ca5258715e14f4d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240){: width="1406" height="602" loading="lazy" decoding="async"}
 
 - ###### 设置自动更新
 1.去到你github项目的主页
@@ -96,15 +96,15 @@ tags:
 3.点击"Integrations & services"
 4.点击"add service",并添加"Packagist"
 5.填写
-![hook](https://upload-images.jianshu.io/upload_images/10052831-467fea23d702723a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![hook](https://upload-images.jianshu.io/upload_images/10052831-467fea23d702723a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240){: width="906" height="824" loading="lazy" decoding="async"}
 
-![token](https://upload-images.jianshu.io/upload_images/10052831-af260a7b8174db40.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![token](https://upload-images.jianshu.io/upload_images/10052831-af260a7b8174db40.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240){: width="1500" height="544" loading="lazy" decoding="async"}
 
 6.检查Packagist是否正常显示,如过没有,说明设置失败,请检查上述步骤
-![ok](https://upload-images.jianshu.io/upload_images/10052831-44dc27e4b926e2bf.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![ok](https://upload-images.jianshu.io/upload_images/10052831-44dc27e4b926e2bf.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240){: width="896" height="173" loading="lazy" decoding="async"}
 
 - ###### 测试是否能使用composer安装
-![install](https://upload-images.jianshu.io/upload_images/10052831-01cf5944c0238a58.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![install](https://upload-images.jianshu.io/upload_images/10052831-01cf5944c0238a58.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240){: width="1500" height="660" loading="lazy" decoding="async"}
 
 安装的目录为
 ```

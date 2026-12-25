@@ -7,13 +7,18 @@ layout: default
     <p>写代码，折腾工具，记录一路踩过的坑。</p>
     {% include social.html %}
   </div>
-  <img class="hero-cat" src="{{ '/static/art/dullcat.webp' | relative_url }}" width="840" height="420" alt="戴着橙色耳机写代码的黑猫" fetchpriority="high">
+  <picture>
+    <source type="image/avif"
+            srcset="{{ '/static/art/dullcat-640.avif' | relative_url }} 640w, {{ '/static/art/dullcat-840.avif' | relative_url }} 840w"
+            sizes="(max-width: 760px) 310px, (max-width: 1164px) 41vw, 471px">
+    <img class="hero-cat" src="{{ '/static/art/dullcat.webp' | relative_url }}" width="840" height="420" alt="戴着橙色耳机写代码的黑猫" fetchpriority="high">
+  </picture>
 </section>
 
 <section aria-labelledby="latest">
   <header class="feed-header">
     <h2 id="latest">{% include icon.html name="paw" %}最新文章</h2>
-    <div class="filters" role="group" aria-label="按标签筛选文章" hidden>
+    <div class="filters" role="group" aria-label="按标签筛选文章">
       <button data-filter="" aria-pressed="true">全部</button>
       {% for topic in site.topics %}
         {% assign tag = topic[0] %}
@@ -21,7 +26,7 @@ layout: default
       {% endfor %}
     </div>
   </header>
-  <div class="feed" style="--covers: url('{{ '/static/art/articles.webp' | relative_url }}')">
+  <div class="feed">
     {% for post in site.posts %}
       <article class="entry" data-tags="{{ post.tags | join: ' ' | escape }}">
         <div>

@@ -7,7 +7,7 @@ layout: default
     {% if page.subtitle %}<p>{{ page.subtitle | escape }}</p>{% endif %}
     {% include meta.html post=page %}
   </header>
-  <div class="prose">{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
+  <div class="prose">{{ content }}</div>
   <div class="post-actions">
     <a href="https://github.com/{{ site.github_username }}/Blog/issues/{% if page.issue %}{{ page.issue }}{% else %}new?title={{ page.title | url_encode }}{% endif %}">{% include icon.html name="github" %}在 GitHub 讨论</a>
     {% if site.pay %}<a href="{{ '/pay/' | relative_url }}">打赏作者</a>{% endif %}

@@ -3,8 +3,6 @@ email: cat_cxy@qq.com
 url: "https://blog.dullcat.top"              # your host, for absolute URL
 baseurl: ""         # for example, '/blog' if your blog hosted on 'host/blog'
 github_username:    DullCat-c
-SO_id:  8680913
-zhihu_username:     DullCat.top
 baidu_html: 9q7svJ4q9r
 google_html: 9GPrZD7C9b9mM2M6eIA5TLG3WkIdJzIjyJlRMr-4iHI
 pay: true
@@ -18,7 +16,6 @@ navigation:
   - {label: 归档, path: /archive/}
   - {label: 标签, path: /tags/}
   - {label: 下载, path: /downloads/}
-  - {label: 关于, path: /about/}
 
 # 保留原来的标签锚点和文章地址。
 topics:
@@ -38,29 +35,16 @@ exclude:
   - Gruntfile.js
   - package.json
   - README.md
-  - js/live2dw
+  # 不再发布旧版主题资源。新版样式和脚本由 _includes 按页面内联。
+  - css
+  - js
+  - static/local/system
+  - static/local/article
+  - static/local/qrcode/coin.jpg
+  - static/local/qrcode/wechat2.png
   - static/api
   - fonts
   - search/css
   - search/js
   - search/img
   - search/cb-footer-add.html
-
-friends: [
-    {
-        title: "Hux Blog",
-        href: "http://huangxuan.me"
-    },
-    {
-        title: "鸟哥",
-        href: "http://www.laruence.com/"
-    },
-    {
-        title: "Gcow安全攻防团队",
-        href: "http://www.gzsec.org/"
-    },
-    {
-        title: "眼泪",
-        href: "http://blog.unaq.org/about.html"
-    }
-]

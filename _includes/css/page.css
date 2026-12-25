@@ -1,0 +1,28 @@
+/* Index pages and author links */
+.page { max-width: 880px; margin: 58px auto 0; }
+.page-heading { margin-bottom: 36px; }
+.page h1 { font-size: clamp(30px, 3.3vw, 40px); letter-spacing: -.035em; }
+.page-heading p { margin-top: 12px; color: var(--text); }
+.page h2 { font-size: 23px; }
+.page small { font-size: 14px; font-weight: 400; color: var(--quiet); margin-left: 12px; }
+.tag-index, .outlinks, .project-links, .post-actions, .pager { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.tag-index { gap: 10px; }
+.tag-index small { margin-left: 4px; }
+.listing { margin: 40px 0; scroll-margin: 28px; }
+.listing h2 { margin-bottom: 12px; }
+.listing:target h2 { color: var(--accent); }
+.post-list, .files { list-style: none; padding: 0; }
+.post-list a { display: flex; align-items: baseline; padding: 16px 0; gap: 32px; font-size: 17px; font-weight: 550; border-bottom: 1px solid var(--line); }
+blockquote { margin: 1.5em 0; padding: 4px 0 4px 1.1em; border-left: 3px solid var(--orange); color: var(--text); }
+.outlinks, .support a { color: var(--accent); }
+.outlinks a:hover, .support a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.support img { display: block; width: min(310px, 100%); height: auto; margin-bottom: 16px; }
+
+@media (max-width: 760px) {
+  .page { margin-top: 36px; }
+  .page-heading { margin-bottom: 26px; }
+}
+@media (max-width: 600px) {
+  .post-list a { gap: 16px; font-size: 15px; }
+  .post-list time { font-size: 13px; }
+}

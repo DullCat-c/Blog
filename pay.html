@@ -4,14 +4,19 @@ title: 打赏作者
 lead: 谢谢你的支持。请使用微信、支付宝或 QQ 扫码。
 ---
 <div class="support">
-  <img id="pay-code" src="{{ site.pay_qrcode | relative_url }}" alt="打赏二维码">
+  <noscript><img width="400" height="400" src="{{ site.pay_qrcode | relative_url }}" alt="打赏二维码"></noscript>
   <script>
-    const code = document.querySelector('#pay-code');
+    const code = new Image(400, 400);
+    code.id = 'pay-code';
+    code.alt = '打赏二维码';
     if (/MicroMessenger/i.test(navigator.userAgent)) {
       code.src = {{ site.wechat_qrcode | relative_url | jsonify }};
     } else if (/QQ\//i.test(navigator.userAgent)) {
       code.src = {{ site.qq_qrcode | relative_url | jsonify }};
+    } else {
+      code.src = {{ site.pay_qrcode | relative_url | jsonify }};
     }
+    document.currentScript.before(code);
   </script>
   <a href="{{ site.alipay_url }}">使用支付宝打赏 {% include icon.html name="external" %}</a>
 </div>

@@ -9,7 +9,7 @@
         <a href="{{ item.path | relative_url }}"{% if item.path == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {% endfor %}
     </nav>
-    <div class="utilities" hidden>
+    <div class="utilities">
       <button class="icon-button" id="search-open" aria-label="搜索文章" aria-haspopup="dialog" title="搜索文章 (Ctrl + K)">
         {% include icon.html name="search" %}
       </button>

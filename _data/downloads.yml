@@ -1,48 +1,54 @@
 # 版本号和文件名对应同一次正式发布，校验文件也按该版本链接。
-- name: 青笺
-  repo: qingjian
-  version: v2.3.0
-  icon: feather
-  description: 本地 Markdown 编辑器，支持即时渲染、左右分栏预览和大文件分段编辑。
-  note: Windows 安装包未签名。macOS 版支持 Apple 芯片和 Intel，尚未经过苹果公证和 Mac 实机验证。
-  files:
-    - label: Windows 安装版
-      platform: x64
-      filename: Qingjian-2.3.0-Setup-x64.exe
-    - label: Windows 免安装版
-      platform: x64
-      filename: Qingjian-2.3.0-Windows-x64.zip
-    - label: macOS 通用版
-      platform: 13 及以上
-      filename: Qingjian-2.3.0-macOS-Universal.zip
+- id: tools
+  name: 工具
+  projects:
+    - name: 青笺
+      repo: qingjian
+      version: v2.3.0
+      icon: feather
+      description: 本地 Markdown 编辑器，支持即时渲染、左右分栏预览和大文件分段编辑。
+      note: Windows 安装包未签名。macOS 版支持 Apple 芯片和 Intel，尚未经过苹果公证和 Mac 实机验证。
+      files:
+        - label: Windows 安装版
+          platform: x64
+          filename: Qingjian-2.3.0-Setup-x64.exe
+        - label: Windows 免安装版
+          platform: x64
+          filename: Qingjian-2.3.0-Windows-x64.zip
+        - label: macOS 通用版
+          platform: 13 及以上
+          filename: Qingjian-2.3.0-macOS-Universal.zip
 
-- name: ChatGPT 代理启动器
-  repo: chatgpt-proxy-launcher
-  version: v8.0.1
-  icon: route
-  description: 为 Windows 商店版 ChatGPT 单独设置代理，支持托盘管理、开机自启和防止重复启动。
-  note: 首次使用请选安装版。安装程序和修复工具未签名，安装驱动时需要管理员权限，网络可能短暂中断。
-  files:
-    - label: Windows 安装版
-      platform: x64
-      filename: ChatGPT-Proxy-Setup-x64.exe
-    - label: Windows 完整工具包
-      platform: x64
-      filename: ChatGPT-Proxy-Windows-x64.zip
-    - label: Windows 修复工具
-      platform: x64
-      filename: ChatGPT-Proxy-Repair-x64.exe
+    - name: ChatGPT 代理启动器
+      repo: chatgpt-proxy-launcher
+      version: v8.0.1
+      icon: route
+      description: 为 Windows 商店版 ChatGPT 单独设置代理，支持托盘管理、开机自启和防止重复启动。
+      note: 首次使用请选安装版。安装程序和修复工具未签名，安装驱动时需要管理员权限，网络可能短暂中断。
+      files:
+        - label: Windows 安装版
+          platform: x64
+          filename: ChatGPT-Proxy-Setup-x64.exe
+        - label: Windows 完整工具包
+          platform: x64
+          filename: ChatGPT-Proxy-Windows-x64.zip
+        - label: Windows 修复工具
+          platform: x64
+          filename: ChatGPT-Proxy-Repair-x64.exe
 
-- name: 这公司迟早要完
-  repo: last-day-inc
-  version: v1.5.1
-  icon: gamepad
-  description: 中文 3D 办公室挂机经营游戏。带着 1000 元从出租屋创业，招员工、接项目、催尾款。你能撑到第 30 天，做出自己的产品吗？
-  note: Windows 版免安装，需要 WebView2 和 WebGL 2。网页版下载后用 Edge 或 Chrome 打开，可离线玩。两个版本的存档不互通。
-  files:
-    - label: Windows 便携版
-      platform: x64
-      filename: LastDayInc-win-x64.exe
-    - label: 单文件网页版
-      platform: 离线
-      filename: LastDayInc.html
+- id: games
+  name: 游戏
+  projects:
+    - name: 这公司迟早要完
+      repo: last-day-inc
+      version: v1.5.1
+      icon: gamepad
+      description: 中文 3D 办公室挂机经营游戏。带着 1000 元从出租屋创业，招员工、接项目、催尾款。你能撑到第 30 天，做出自己的产品吗？
+      note: Windows 版免安装，需要 WebView2 和 WebGL 2。网页版下载后用 Edge 或 Chrome 打开，可离线玩。两个版本的存档不互通。
+      files:
+        - label: Windows 便携版
+          platform: x64
+          filename: LastDayInc-win-x64.exe
+        - label: 单文件网页版
+          platform: 离线
+          filename: LastDayInc.html

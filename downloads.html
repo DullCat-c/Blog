@@ -5,30 +5,40 @@ lead: 文件均来自 GitHub Releases。选择适合你的版本直接下载，�
 description: 下载青笺 Markdown 编辑器、ChatGPT 代理启动器和《这公司迟早要完》，查看使用说明与版本更新。
 permalink: /downloads/
 ---
-{% for project in site.data.downloads %}
-  {% capture repo %}https://github.com/{{ site.github_username }}/{{ project.repo }}{% endcapture %}
-  {% capture release %}{{ repo }}/releases/download/{{ project.version }}{% endcapture %}
-  <section class="project" id="{{ project.repo }}">
-    <div>
-      <h2>{% include icon.html name=project.icon %}{{ project.name }} <small>{{ project.version }}</small></h2>
-      <p>{{ project.description }}</p>
-      <div class="project-links">
-        <a href="{{ repo }}/releases/latest">最新发布 {% include icon.html name="external" %}</a>
-        <a href="{{ repo }}">项目源码</a>
-        <a href="{{ release }}/SHA256SUMS.txt">SHA-256 校验</a>
-      </div>
-    </div>
-    <ul class="files">
-      {% for file in project.files %}
-        <li>
-          <a href="{{ release }}/{{ file.filename }}" title="{{ file.filename }}" aria-label="下载 {{ project.name }} {{ file.label }} {{ file.platform }}">
-            {{ file.label }}
-            <small>{{ file.platform }} · {{ file.filename | split: '.' | last | upcase }}</small>
-            {% include icon.html name="download" %}
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-    <p class="install-note">{{ project.note }}</p>
+<nav class="tag-index" aria-label="按项目分类跳转">
+  {% for group in site.data.downloads %}
+    <a href="#{{ group.id }}">{{ group.name }} <small>{{ group.projects.size }}</small></a>
+  {% endfor %}
+</nav>
+{% for group in site.data.downloads %}
+  <section class="listing" id="{{ group.id }}">
+    <h2>{{ group.name }}</h2>
+    {% for project in group.projects %}
+      {% capture repo %}https://github.com/{{ site.github_username }}/{{ project.repo }}{% endcapture %}
+      {% capture release %}{{ repo }}/releases/download/{{ project.version }}{% endcapture %}
+      <section class="project" id="{{ project.repo }}">
+        <div>
+          <h3>{% include icon.html name=project.icon %}{{ project.name }} <small>{{ project.version }}</small></h3>
+          <p>{{ project.description }}</p>
+          <div class="project-links">
+            <a href="{{ repo }}/releases/latest">最新发布 {% include icon.html name="external" %}</a>
+            <a href="{{ repo }}">项目源码</a>
+            <a href="{{ release }}/SHA256SUMS.txt">SHA-256 校验</a>
+          </div>
+        </div>
+        <ul class="files">
+          {% for file in project.files %}
+            <li>
+              <a href="{{ release }}/{{ file.filename }}" title="{{ file.filename }}" aria-label="下载 {{ project.name }} {{ file.label }} {{ file.platform }}">
+                {{ file.label }}
+                <small>{{ file.platform }} · {{ file.filename | split: '.' | last | upcase }}</small>
+                {% include icon.html name="download" %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="install-note">{{ project.note }}</p>
+      </section>
+    {% endfor %}
   </section>
 {% endfor %}

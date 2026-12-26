@@ -6,9 +6,10 @@
   padding: 34px 0;
   border-top: 1px solid var(--line);
 }
-.project h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.project h2 .icon { color: var(--accent); }
-.project h2 small { margin-left: 4px; }
+.project:last-child { padding-bottom: 0; }
+.project h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 20px; }
+.project h3 .icon { color: var(--accent); }
+.project h3 small { margin-left: 4px; }
 .project p { color: var(--text); margin: 14px 0 20px; }
 .project-links { gap: 18px; font-size: 14px; }
 .project-links a:first-child { font-weight: 600; color: var(--accent); }
@@ -28,7 +29,7 @@
 @media (max-width: 760px) {
   .project { grid-template-columns: 1fr; gap: 16px; padding: 26px 0; }
   .project p { margin: 10px 0 12px; }
-  .project h2 { font-size: 21px; }
+  .project h3 { font-size: 19px; }
 }
 @media (max-width: 370px) {
   .files a { padding-inline: 12px; font-size: 14px; }

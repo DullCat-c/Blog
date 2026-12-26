@@ -32,3 +32,17 @@
     - label: Windows 修复工具
       platform: x64
       filename: ChatGPT-Proxy-Repair-x64.exe
+
+- name: 这公司迟早要完
+  repo: last-day-inc
+  version: v1.5.1
+  icon: gamepad
+  description: 中文 3D 办公室挂机经营游戏。带着 1000 元从出租屋创业，招员工、接项目、催尾款。你能撑到第 30 天，做出自己的产品吗？
+  note: Windows 版免安装，需要 WebView2 和 WebGL 2。网页版下载后用 Edge 或 Chrome 打开，可离线玩。两个版本的存档不互通。
+  files:
+    - label: Windows 便携版
+      platform: x64
+      filename: LastDayInc-win-x64.exe
+    - label: 单文件网页版
+      platform: 离线
+      filename: LastDayInc.html
